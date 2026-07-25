@@ -16,7 +16,7 @@ import { AnimatePresence, motion } from "framer-motion";
 
 const contactBackgroundImage = "/images/cont1.png";
 
-type CurrencyCode = "USD" | "GBP" | "EUR" | "PKR" | "AED";
+type CurrencyCode = "USD" | "GBP" | "EUR" | "CNY" | "AED";
 
 type CurrencyOption = {
   code: CurrencyCode;
@@ -56,14 +56,14 @@ const currencyOptions: CurrencyOption[] = [
     initialMaximum: 5000,
     step: 500,
   },
-  {
-    code: "PKR",
-    label: "PKR (Rs)",
-    locale: "en-PK",
-    minimum: 100000,
-    maximum: 10000000,
-    initialMaximum: 500000,
-    step: 50000,
+   {
+    code: "CNY",
+    label: "Chinese Yuan (¥)",
+    locale: "zh-CN",
+    minimum: 100,
+    maximum: 100000,
+    initialMaximum: 10000,
+    step: 100,
   },
   {
     code: "AED",
@@ -200,7 +200,7 @@ Message:
 ${message}`
     );
 
-    window.location.href = `mailto:management@oncorp.us?subject=${subject}&body=${body}`;
+    window.location.href = `mailto:onlogistics246@gmail.com?subject=${subject}&body=${body}`;
   }
 
   return (
@@ -395,9 +395,18 @@ ${message}`
                 <option value="Business Strategy">
                   Business Strategy
                 </option>
+                <option value="Product Manufacturing ">
+                  Product Manufacturing 
+                </option>
 
                 <option value="Web Development">
                   Web Development
+                </option>
+                <option value="App Development">
+                  App Development
+                </option>
+                <option value="Software Development">
+                  Software Development
                 </option>
 
                 <option value="Brand Identity">Brand Identity</option>

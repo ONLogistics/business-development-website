@@ -1,123 +1,429 @@
 "use client";
 
-import Image from "next/image";
+import Link from "next/link";
 import { motion } from "framer-motion";
 
 export default function Hero() {
   return (
-    <section className="relative min-h-screen overflow-hidden bg-black">
-      {/* Background Image */}
-      <Image
-        src="/images/hero-bg.jpg"
-        alt="Business development hero background"
-        fill
-        priority
-        sizes="100vw"
-        className="object-cover object-center"
-      />
+    <section className="relative isolate min-h-[100svh] overflow-hidden bg-black">
+      {/* Base gradient */}
+      <div className="absolute inset-0 bg-[radial-gradient(circle_at_top,rgba(245,158,11,0.14),transparent_38%),linear-gradient(to_bottom,#050505,#000000)]" />
 
-      {/* Dark Overlay */}
-      <div className="absolute inset-0 z-10 bg-black/35" />
-
-      {/* Lamp */}
-      <div
-        className="
-          absolute z-40
-          left-[18%] top-[70px]
-          sm:left-[24%] sm:top-[65px]
-          md:left-[260px] md:top-[60px]
-          lg:left-[350px]
-        "
-      >
-        <Image
-          src="/images/lamp.png"
-          alt="Spotlight lamp"
-          width={120}
-          height={120}
-          priority
-          className="
-            h-auto object-contain
-            w-[72px]
-            sm:w-[90px]
-            md:w-[105px]
-            lg:w-[120px]
-          "
-        />
-      </div>
-
-      {/* Light Beam */}
+      {/* Animated grid */}
       <motion.div
         className="
-          absolute z-30 origin-top
-          left-[20%] top-[112px]
-          sm:left-[27%] sm:top-[118px]
-          md:left-[305px] md:top-[118px]
-          lg:left-[400px]
+          absolute inset-0 opacity-[0.16]
+          [background-image:linear-gradient(rgba(255,255,255,0.08)_1px,transparent_1px),linear-gradient(90deg,rgba(255,255,255,0.08)_1px,transparent_1px)]
+          [background-size:42px_42px]
         "
-        style={{
-          transform: "rotate(-2deg)",
-          transformOrigin: "top center",
-        }}
         animate={{
-          opacity: [1, 0.15, 0.95, 0.25, 1, 0.4, 1],
-          filter: [
-            "brightness(1)",
-            "brightness(0.25)",
-            "brightness(1.35)",
-            "brightness(0.45)",
-            "brightness(1.15)",
-            "brightness(0.65)",
-            "brightness(1)",
-          ],
+          backgroundPosition: ["0px 0px", "42px 42px"],
         }}
         transition={{
-          duration: 2.4,
+          duration: 12,
           repeat: Infinity,
           ease: "linear",
-          times: [0, 0.08, 0.14, 0.22, 0.38, 0.55, 1],
         }}
-      >
-        <Image
-          src="/images/light.png"
-          alt="Spotlight beam"
-          width={580}
-          height={760}
-          priority
-          className="
-            pointer-events-none h-auto object-contain
-            w-[230px]
-            sm:w-[290px]
-            md:w-[330px]
-            lg:w-[380px]
-          "
-        />
-      </motion.div>
+      />
 
-      {/* Bottom Gradient */}
-      <div className="absolute inset-x-0 bottom-0 z-20 h-[48%] bg-gradient-to-t from-black via-black/80 to-transparent" />
+      {/* Main glow */}
+      <motion.div
+        className="
+          absolute left-1/2 top-[14%]
+          h-[340px] w-[340px]
+          -translate-x-1/2 rounded-full
+          bg-amber-400/15 blur-[120px]
 
-      {/* Hero Content */}
+          sm:h-[440px] sm:w-[440px]
+          md:h-[560px] md:w-[560px]
+        "
+        animate={{
+          scale: [0.9, 1.12, 0.9],
+          opacity: [0.35, 0.75, 0.35],
+        }}
+        transition={{
+          duration: 6,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* Left floating orb */}
+      <motion.div
+        className="
+          absolute left-[7%] top-[30%]
+          h-24 w-24 rounded-full
+          border border-amber-300/20
+          bg-amber-300/5
+          shadow-[0_0_80px_rgba(245,158,11,0.14)]
+          backdrop-blur-xl
+
+          sm:h-32 sm:w-32
+          lg:h-40 lg:w-40
+        "
+        animate={{
+          y: [0, -24, 0],
+          x: [0, 10, 0],
+          rotate: [0, 12, 0],
+        }}
+        transition={{
+          duration: 7,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* Right floating orb */}
+      <motion.div
+        className="
+          absolute right-[6%] top-[22%]
+          h-20 w-20 rounded-full
+          border border-white/10
+          bg-white/[0.03]
+          shadow-[0_0_70px_rgba(255,255,255,0.08)]
+          backdrop-blur-xl
+
+          sm:h-28 sm:w-28
+          lg:h-36 lg:w-36
+        "
+        animate={{
+          y: [0, 28, 0],
+          x: [0, -12, 0],
+          rotate: [0, -14, 0],
+        }}
+        transition={{
+          duration: 8,
+          repeat: Infinity,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* Center rotating visual */}
       <div
         className="
-          relative z-50 flex min-h-screen items-end justify-center
-          px-5 pb-7 pt-28
-          sm:px-6 sm:pb-8
-          md:pb-10 md:pt-32
-          lg:px-10
+          absolute left-1/2 top-[19%]
+          h-[250px] w-[250px]
+          -translate-x-1/2
+
+          sm:h-[340px] sm:w-[340px]
+          md:top-[16%] md:h-[420px] md:w-[420px]
+          lg:h-[500px] lg:w-[500px]
         "
       >
-        <div className="mx-auto w-full max-w-6xl text-center">
-          <h1 className="text-2xl font-bold leading-tight text-white sm:text-3xl md:text-4xl lg:text-5xl">
-            Become A CEO
-          </h1>
+        {/* Outer ring */}
+        <motion.div
+          className="
+            absolute inset-0 rounded-full
+            border border-amber-300/20
+          "
+          animate={{
+            rotate: 360,
+          }}
+          transition={{
+            duration: 22,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        >
+          <span className="absolute left-1/2 top-[-5px] h-2.5 w-2.5 -translate-x-1/2 rounded-full bg-amber-300 shadow-[0_0_20px_rgba(252,211,77,0.9)]" />
 
-          <p className="mx-auto mt-4 max-w-4xl text-sm leading-6 text-gray-300 sm:text-base sm:leading-7 md:text-lg">
-            We help influencers, creators, startups and businesses launch, grow
-            and scale through branding, business development, digital marketing
-            and technology solutions.
-          </p>
-        </div>
+          <span className="absolute bottom-[12%] right-[4%] h-2 w-2 rounded-full bg-amber-500 shadow-[0_0_16px_rgba(245,158,11,0.8)]" />
+        </motion.div>
+
+        {/* Middle ring */}
+        <motion.div
+          className="
+            absolute inset-[13%] rounded-full
+            border border-white/10
+            border-l-amber-400/50
+            border-t-amber-300/30
+          "
+          animate={{
+            rotate: -360,
+          }}
+          transition={{
+            duration: 15,
+            repeat: Infinity,
+            ease: "linear",
+          }}
+        />
+
+        {/* Inner ring */}
+        <motion.div
+          className="
+            absolute inset-[28%] rounded-full
+            border border-amber-200/20
+            bg-amber-300/[0.03]
+            shadow-[inset_0_0_50px_rgba(245,158,11,0.08)]
+            backdrop-blur-md
+          "
+          animate={{
+            scale: [1, 1.08, 1],
+            opacity: [0.65, 1, 0.65],
+          }}
+          transition={{
+            duration: 4,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        />
+
+        {/* Core */}
+        <motion.div
+          className="
+            absolute left-1/2 top-1/2
+            flex h-[88px] w-[88px]
+            -translate-x-1/2 -translate-y-1/2
+            items-center justify-center rounded-full
+            border border-amber-300/30
+            bg-black/60
+            shadow-[0_0_60px_rgba(245,158,11,0.2)]
+            backdrop-blur-xl
+
+            sm:h-[110px] sm:w-[110px]
+            md:h-[130px] md:w-[130px]
+          "
+          animate={{
+            boxShadow: [
+              "0 0 35px rgba(245,158,11,0.12)",
+              "0 0 75px rgba(245,158,11,0.3)",
+              "0 0 35px rgba(245,158,11,0.12)",
+            ],
+          }}
+          transition={{
+            duration: 3.5,
+            repeat: Infinity,
+            ease: "easeInOut",
+          }}
+        >
+          <span
+            className="
+              bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500
+              bg-clip-text text-3xl font-bold tracking-tight
+              text-transparent
+
+              sm:text-4xl
+              md:text-5xl
+            "
+          >
+            ON
+          </span>
+        </motion.div>
       </div>
+
+      {/* Light sweep */}
+      <motion.div
+        className="
+          pointer-events-none absolute top-0
+          h-full w-[30%]
+          -skew-x-12
+          bg-gradient-to-r
+          from-transparent via-white/[0.025] to-transparent
+          blur-2xl
+        "
+        initial={{
+          left: "-40%",
+        }}
+        animate={{
+          left: "120%",
+        }}
+        transition={{
+          duration: 6,
+          repeat: Infinity,
+          repeatDelay: 2,
+          ease: "easeInOut",
+        }}
+      />
+
+      {/* Bottom fade */}
+      <div className="absolute inset-x-0 bottom-0 h-[45%] bg-gradient-to-t from-black via-black/90 to-transparent" />
+
+      {/* Hero content */}
+      <div
+        className="
+          relative z-20 flex min-h-[100svh]
+          items-end justify-center
+          px-5 pb-10 pt-[460px]
+
+          sm:px-6 sm:pb-12 sm:pt-[520px]
+          md:px-8 md:pb-14 md:pt-[560px]
+          lg:px-10 lg:pb-16
+        "
+      >
+        <motion.div
+          className="mx-auto w-full max-w-5xl text-center"
+          initial={{
+            opacity: 0,
+            y: 38,
+          }}
+          animate={{
+            opacity: 1,
+            y: 0,
+          }}
+          transition={{
+            duration: 0.9,
+            ease: [0.22, 1, 0.36, 1],
+          }}
+        >
+          <motion.div
+            className="
+              mb-5 inline-flex items-center gap-2
+              rounded-full border border-amber-400/20
+              bg-amber-400/[0.05]
+              px-4 py-2 backdrop-blur-md
+            "
+            initial={{
+              opacity: 0,
+              scale: 0.85,
+            }}
+            animate={{
+              opacity: 1,
+              scale: 1,
+            }}
+            transition={{
+              duration: 0.7,
+              delay: 0.25,
+            }}
+          >
+            <motion.span
+              className="h-2 w-2 rounded-full bg-amber-400"
+              animate={{
+                opacity: [0.35, 1, 0.35],
+                scale: [0.8, 1.2, 0.8],
+              }}
+              transition={{
+                duration: 1.8,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+
+            <span className="text-[11px] font-semibold uppercase tracking-[0.22em] text-amber-300 sm:text-xs">
+              Build. Launch. Scale.
+            </span>
+          </motion.div>
+
+          <motion.h1
+            className="
+              text-4xl font-bold leading-[1.04]
+              tracking-tight text-white
+
+              sm:text-5xl
+              md:text-6xl
+              lg:text-7xl
+            "
+            initial={{
+              opacity: 0,
+              y: 24,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.85,
+              delay: 0.35,
+              ease: [0.22, 1, 0.36, 1],
+            }}
+          >
+            Turn Your Vision Into
+            <span className="block bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
+              A Powerful Business
+            </span>
+          </motion.h1>
+
+          <motion.p
+            className="
+              mx-auto mt-5 max-w-3xl
+              text-sm leading-6 text-gray-300
+
+              sm:text-base sm:leading-7
+              md:mt-6 md:text-lg md:leading-8
+            "
+            initial={{
+              opacity: 0,
+              y: 20,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.8,
+              delay: 0.5,
+            }}
+          >
+            We help creators, startups and growing companies build strong
+            brands, launch smarter and scale through strategy, marketing and
+            technology.
+          </motion.p>
+
+          <motion.div
+            className="
+              mt-7 flex flex-col items-center
+              justify-center gap-3
+
+              sm:flex-row
+            "
+            initial={{
+              opacity: 0,
+              y: 18,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.75,
+              delay: 0.65,
+            }}
+          >
+            <Link
+              href="/contact#contact-form"
+              className="
+                inline-flex min-h-12 w-full
+                items-center justify-center
+                rounded-full bg-amber-400
+                px-7 py-3 text-sm font-semibold
+                text-black transition duration-300
+
+                hover:-translate-y-1
+                hover:bg-amber-300
+                hover:shadow-[0_14px_35px_rgba(251,191,36,0.25)]
+
+                sm:w-auto
+              "
+            >
+              Start Your Journey
+            </Link>
+
+            <Link
+              href="/portfolio"
+              className="
+                inline-flex min-h-12 w-full
+                items-center justify-center
+                rounded-full border border-white/15
+                bg-white/[0.04]
+                px-7 py-3 text-sm font-semibold
+                text-white backdrop-blur-md
+                transition duration-300
+
+                hover:-translate-y-1
+                hover:border-amber-400/40
+                hover:bg-amber-400/[0.08]
+                hover:text-amber-300
+
+                sm:w-auto
+              "
+            >
+              View Our Work
+            </Link>
+          </motion.div>
+        </motion.div>
+      </div>
+
+      {/* Bottom accent line */}
+      <div className="absolute inset-x-0 bottom-0 h-px bg-gradient-to-r from-transparent via-amber-400/35 to-transparent" />
     </section>
   );
 }

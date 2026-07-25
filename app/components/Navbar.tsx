@@ -13,13 +13,14 @@ const navigationLinks = [
     href: "/",
   },
   {
-    label: "Services",
-    href: "/services",
-  },
-  {
     label: "Portfolio",
     href: "/portfolio",
   },
+  {
+    label: "Services",
+    href: "/services",
+  },
+  
   {
     label: "About",
     href: "/about",
@@ -61,7 +62,7 @@ export default function Navbar() {
           className="relative block h-14 w-24"
         >
           <Image
-            src="/images/logo2.png"
+            src="/images/ON.png"
             alt="ON company logo"
             fill
             priority
