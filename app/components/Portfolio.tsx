@@ -53,7 +53,7 @@ const successStories: SuccessStory[] = [
     title: "HUDA - Huda Beauty",
     description:
 "We partnered with Huda Kattan, founder of Huda Beauty, to deliver strategic creative and digital solutions that supported the brand's premium presence. This collaboration highlights our ability to work alongside globally recognized founders, creating impactful experiences that strengthen brand identity, engage customers, and support continued business growth.",
-    result: "180% Sales Increase",
+    result: "Product Manufacture",
     link: "https://hudabeauty.com/en-us",
   },
 ];
@@ -579,7 +579,7 @@ function SuccessStoryCard({
 
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">
-              Project Result
+              Our Contribution  
             </p>
 
             <p className="mt-1 text-sm font-semibold text-white">
@@ -588,19 +588,7 @@ function SuccessStoryCard({
           </div>
         </div>
 
-        <a
-          href={story.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group/link mt-6 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:text-yellow-400"
-        >
-          View Success Story
-
-          <ArrowRight
-            size={15}
-            className="transition-transform duration-300 group-hover/link:translate-x-1.5"
-          />
-        </a>
+       
       </div>
     </motion.article>
   );

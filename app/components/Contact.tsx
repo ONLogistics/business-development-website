@@ -628,41 +628,7 @@ export default function Contact() {
         </div>
       </section>
 
-      {/* Newsletter */}
-      <section className="border-y border-white/10 bg-[#151515] py-16">
-        <div className="mx-auto flex max-w-7xl flex-col items-start justify-between gap-8 px-6 lg:flex-row lg:items-center lg:px-10">
-          <div>
-            <p className="text-sm font-semibold uppercase tracking-[0.3em] text-yellow-400">
-              Stay connected
-            </p>
-
-            <h2 className="mt-3 text-3xl font-bold">
-              Insights that help businesses grow.
-            </h2>
-          </div>
-
-          <form
-            onSubmit={(event) => event.preventDefault()}
-            className="flex w-full max-w-xl flex-col gap-3 sm:flex-row"
-          >
-            <input
-              type="email"
-              required
-              placeholder="Enter your email address"
-              className="min-w-0 flex-1 rounded-md border border-white/10 bg-[#0e0e0e] px-5 py-4 text-sm outline-none placeholder:text-white/30 focus:border-yellow-400"
-            />
-
-            <button
-              type="submit"
-              className="inline-flex items-center justify-center gap-2 rounded-md bg-yellow-400 px-6 py-4 font-semibold text-black transition hover:bg-yellow-300"
-            >
-              Subscribe
-              <ArrowRight size={17} />
-            </button>
-          </form>
-        </div>
-      </section>
-
+     
     
     </main>
   );

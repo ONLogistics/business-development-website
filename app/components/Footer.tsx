@@ -36,7 +36,19 @@ const serviceLinks: FooterLink[] = [
     href: "/#services",
   },
   {
+    label: "Product Manufacturing",
+    href: "/#services",
+  },
+  {
     label: "Web Development",
+    href: "/#services",
+  },
+  {
+    label: "App development",
+    href: "/#services",
+  },
+  {
+    label: "SOftware Development",
     href: "/#services",
   },
   {
