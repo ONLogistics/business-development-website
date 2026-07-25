@@ -61,7 +61,7 @@ export default function Footer() {
             className="relative block h-12 w-24"
           >
             <Image
-              src="/images/logo2.png"
+              src="/images/ON.png"
               alt="ON Corporation logo"
               fill
               sizes="96px"

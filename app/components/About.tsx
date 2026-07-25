@@ -153,15 +153,15 @@ export default function About() {
 
             <div className="mt-7 space-y-5 text-sm leading-7 text-white/55 sm:text-base">
               <p>
-                ON CORPORATIONS is a full-service business development agency specializing in the creation and deployment of product-based 
-                <br/>businesses.  
-                </p>
-               <p>
-                Our integrated approach combines corporate strategy, brand development, global manufacturing, eCommerce, logistics, and operational systems into one seamless execution model.  
-               </p>
-             <p>
-              Rather than delivering individual services, we build complete commercial ecosystems designed for sustainable growth, scalability, and long-term market leadership.  
-             </p>
+                ON CORPORATIONS is a full-service business development agency specializing in the creation, deployment, and growth of product-based businesses.
+<br />
+Our integrated approach combines corporate strategy, brand development, full-stack software development, global manufacturing, eCommerce, logistics, and operational systems into one seamless execution model.
+<br />
+From scalable web and mobile applications to complete digital platforms, we build technology solutions that empower businesses to operate efficiently, innovate faster, and deliver exceptional customer experiences.
+<br/>
+Rather than delivering individual services, we create complete commercial ecosystems designed for sustainable growth, scalability, and long-term market leadership.
+              </p>
+                
             </div>
 
           
