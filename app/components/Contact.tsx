@@ -143,6 +143,14 @@ export default function Contact() {
   const [maximumBudget, setMaximumBudget] = useState(
     defaultCurrency.initialMaximum
   );
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [formStatus, setFormStatus] = useState<{
+    type: "success" | "error" | "";
+    message: string;
+  }>({
+    type: "",
+    message: "",
+  });
 
   function getSelectedCurrency() {
     return (
@@ -171,36 +179,84 @@ export default function Contact() {
     setMaximumBudget(selectedCurrency.initialMaximum);
   }
 
-  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+  async function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
 
-    const form = new FormData(event.currentTarget);
+    const formElement = event.currentTarget;
+    const accessKey =
+      process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
 
-    const name = String(form.get("name") || "");
-    const email = String(form.get("email") || "");
-    const company = String(form.get("company") || "");
-    const phone = String(form.get("phone") || "");
-    const service = String(form.get("service") || "");
-    const message = String(form.get("message") || "");
+    setIsSubmitting(true);
+    setFormStatus({
+      type: "",
+      message: "",
+    });
 
-    const subject = encodeURIComponent(
-      `New website enquiry from ${name || "a potential client"}`
+    if (!accessKey) {
+      setFormStatus({
+        type: "error",
+        message:
+          "The contact form is not configured yet. Please add the Web3Forms access key.",
+      });
+      setIsSubmitting(false);
+      return;
+    }
+
+    const formData = new FormData(formElement);
+
+    formData.append("access_key", accessKey);
+    formData.append(
+      "subject",
+      "New website enquiry from ON CORPORATIONS"
+    );
+    formData.append("from_name", "ON CORPORATIONS Website");
+
+    formData.set("budget_currency", currency);
+    formData.set(
+      "budget_range",
+      `${formatBudget(minimumBudget)} - ${formatBudget(maximumBudget)}`
     );
 
-    const body = encodeURIComponent(
-      `Name: ${name}
-Email: ${email}
-Company: ${company}
-Phone: ${phone}
-Service: ${service}
-Budget currency: ${currency}
-Budget range: ${formatBudget(minimumBudget)} - ${formatBudget(maximumBudget)}
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
 
-Message:
-${message}`
-    );
+      const result = (await response.json()) as {
+        success?: boolean;
+        message?: string;
+      };
 
-    window.location.href = `mailto:onlogistics246@gmail.com?subject=${subject}&body=${body}`;
+      if (!response.ok || !result.success) {
+        throw new Error(
+          result.message || "Your message could not be sent."
+        );
+      }
+
+      setFormStatus({
+        type: "success",
+        message:
+          "Thank you. Your message has been sent successfully. We will contact you shortly.",
+      });
+
+      formElement.reset();
+
+      const initialCurrency = currencyOptions[0];
+      setCurrency(initialCurrency.code);
+      setMinimumBudget(initialCurrency.minimum);
+      setMaximumBudget(initialCurrency.initialMaximum);
+    } catch (error) {
+      setFormStatus({
+        type: "error",
+        message:
+          error instanceof Error
+            ? error.message
+            : "Something went wrong. Please try again.",
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -450,16 +506,41 @@ ${message}`
 
             <button
               type="submit"
-              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-yellow-400 px-7 py-3.5 font-semibold text-black transition hover:bg-yellow-300 sm:w-auto"
+              disabled={isSubmitting}
+              className="mt-6 inline-flex w-full items-center justify-center gap-2 rounded-md bg-yellow-400 px-7 py-3.5 font-semibold text-black transition hover:bg-yellow-300 disabled:cursor-not-allowed disabled:opacity-60 sm:w-auto"
             >
-              Send message
-              <Send size={17} />
+              {isSubmitting ? (
+                <>
+                  <span className="h-4 w-4 animate-spin rounded-full border-2 border-black/30 border-t-black" />
+                  Sending...
+                </>
+              ) : (
+                <>
+                  Send message
+                  <Send size={17} />
+                </>
+              )}
             </button>
 
-            <p className="mt-4 text-xs leading-5 text-white/35">
-              Since this website has no backend, submitting the form opens the
-              visitor&apos;s email application with the form details included.
-            </p>
+            <AnimatePresence mode="wait">
+              {formStatus.message && (
+                <motion.p
+                  key={`${formStatus.type}-${formStatus.message}`}
+                  initial={{ opacity: 0, y: 8 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  role={formStatus.type === "error" ? "alert" : "status"}
+                  aria-live="polite"
+                  className={`mt-4 rounded-lg border px-4 py-3 text-sm leading-6 ${
+                    formStatus.type === "success"
+                      ? "border-emerald-400/20 bg-emerald-400/10 text-emerald-300"
+                      : "border-red-400/20 bg-red-400/10 text-red-300"
+                  }`}
+                >
+                  {formStatus.message}
+                </motion.p>
+              )}
+            </AnimatePresence>
           </motion.form>
         </div>
       </section>
@@ -889,4 +970,3 @@ function Input({
     </label>
   );
 }
-
