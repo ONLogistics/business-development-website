@@ -7,6 +7,10 @@ import {
   TrendingUp,
   Users,
   Zap,
+  Landmark,
+  ChartNoAxesCombined,
+  Rocket,
+  Crown,
 } from "lucide-react";
 import { motion } from "framer-motion";
 
@@ -87,15 +91,7 @@ const portfolioProjects: PortfolioProject[] = [
     technologies: [""],
     link: "https://hudabeauty.com/en-us",
   },
-  {
-    image: "/images/portfolio/project-4.png",
-    category: "",
-    title: "Ghosted",
-    description:
-      "From fashion and accessories to everyday essentials, every Blvck piece is designed with a bold visual identity: sleek, premium, and instantly recognizable. Our collections combine modern streetwear, refined details, and a fully black aesthetic made for those who want to stand out without saying too much.Blvck Paris is not just about what you wear - it’s about a mindset. A world where everything is darker, cleaner, sharper, and more intentional.",
-    technologies: [""],
-    link: "https://www.byghosted.com/?utm_source=ig&utm_medium=social&utm_content=link_in_bio",
-  },
+ 
 ];
 
 const successContainerVariants = {
@@ -169,119 +165,7 @@ export default function Portfolio() {
             </p>
           </motion.div>
 
-          {/* Animated Hook Line */}
-          <div className="relative mx-auto mt-14 h-[130px] w-full max-w-5xl sm:h-[160px]">
-            <svg
-              viewBox="0 0 1000 180"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              className="h-full w-full overflow-visible"
-              aria-hidden="true"
-            >
-              <defs>
-                <filter
-                  id="portfolio-line-glow"
-                  x="-30%"
-                  y="-200%"
-                  width="160%"
-                  height="500%"
-                >
-                  <feGaussianBlur stdDeviation="7" result="blur" />
-
-                  <feMerge>
-                    <feMergeNode in="blur" />
-                    <feMergeNode in="SourceGraphic" />
-                  </feMerge>
-                </filter>
-
-                <linearGradient
-                  id="portfolio-line-gradient"
-                  x1="20"
-                  y1="120"
-                  x2="980"
-                  y2="80"
-                  gradientUnits="userSpaceOnUse"
-                >
-                  <stop stopColor="#FACC15" stopOpacity="0" />
-                  <stop
-                    offset="0.2"
-                    stopColor="#FACC15"
-                    stopOpacity="0.35"
-                  />
-                  <stop offset="0.5" stopColor="#FDE047" />
-                  <stop
-                    offset="0.8"
-                    stopColor="#FACC15"
-                    stopOpacity="0.35"
-                  />
-                  <stop offset="1" stopColor="#FACC15" stopOpacity="0" />
-                </linearGradient>
-
-                <path
-                  id="portfolio-arrow-path"
-                  d="M20 130C180 130 246 35 410 72C545 102 575 162 730 111C820 81 890 46 980 55"
-                />
-              </defs>
-
-              {/* Glow Line */}
-              <use
-                href="#portfolio-arrow-path"
-                stroke="#FACC15"
-                strokeWidth="7"
-                strokeLinecap="round"
-                opacity="0.18"
-                filter="url(#portfolio-line-glow)"
-              />
-
-              {/* Main Line */}
-              <use
-                href="#portfolio-arrow-path"
-                stroke="url(#portfolio-line-gradient)"
-                strokeWidth="2"
-                strokeLinecap="round"
-              />
-
-              <circle
-                cx="20"
-                cy="130"
-                r="3"
-                fill="#FACC15"
-                opacity="0.35"
-              />
-
-              <circle
-                cx="980"
-                cy="55"
-                r="3"
-                fill="#FACC15"
-                opacity="0.35"
-              />
-
-              {/* Moving Arrow */}
-              <g filter="url(#portfolio-line-glow)">
-                <path
-                  d="M-11 -7L2 0L-11 7L-7 0L-11 -7Z"
-                  fill="#FACC15"
-                >
-                  <animateMotion
-                    dur="5s"
-                    repeatCount="indefinite"
-                    rotate="auto"
-                    path="M20 130C180 130 246 35 410 72C545 102 575 162 730 111C820 81 890 46 980 55"
-                  />
-                </path>
-
-                <circle r="3.5" fill="#FDE047">
-                  <animateMotion
-                    dur="5s"
-                    repeatCount="indefinite"
-                    rotate="auto"
-                    path="M20 130C180 130 246 35 410 72C545 102 575 162 730 111C820 81 890 46 980 55"
-                  />
-                </circle>
-              </g>
-            </svg>
-          </div>
+          <GrowthIntelligenceGraph />
         </div>
       </section>
 
@@ -509,11 +393,349 @@ export default function Portfolio() {
   );
 }
 
+
+const growthPhases = [
+  { label: "Foundation", Icon: Landmark },
+  { label: "Momentum", Icon: ChartNoAxesCombined },
+  { label: "Expansion", Icon: Rocket },
+  { label: "Acceleration", Icon: Zap },
+  { label: "Leadership", Icon: Crown },
+];
+
+const growthMilestones = [
+  { x: 285, y: 176, label: "Launch", value: "+120%" },
+  { x: 487, y: 112, label: "Scale", value: "+280%" },
+  { x: 685, y: 62, label: "Growth", value: "+430%" },
+  { x: 888, y: 25, label: "Impact", value: "+620%" },
+];
+
+function GrowthIntelligenceGraph() {
+  return (
+    <div className="relative mx-auto mt-10 w-full max-w-5xl">
+      {/* Status badge */}
+      <motion.div
+        initial={{ opacity: 0, x: 18 }}
+        animate={{ opacity: 1, x: 0 }}
+        transition={{ duration: 0.6, delay: 0.45 }}
+        className="mb-5 flex justify-center sm:justify-end"
+      >
+        <div className="flex items-center gap-3 rounded-xl border border-yellow-400/25 bg-black/70 px-4 py-3 shadow-[0_0_30px_rgba(250,204,21,0.08)] backdrop-blur-md">
+          <span className="relative flex h-2.5 w-2.5">
+            <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow-400 opacity-60" />
+            <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-yellow-400" />
+          </span>
+
+          <div>
+            <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-white/80 sm:text-[10px]">
+              Growth Signal Active
+            </p>
+            <p className="mt-0.5 text-[9px] text-white/35">
+              Real-time business intelligence
+            </p>
+          </div>
+
+          <svg
+            viewBox="0 0 42 22"
+            className="ml-2 h-5 w-9"
+            fill="none"
+            aria-hidden="true"
+          >
+            <path
+              d="M1 12H8L11 5L15 18L20 2L24 15L28 9L31 12H41"
+              stroke="#FACC15"
+              strokeWidth="1.6"
+              strokeLinecap="round"
+              strokeLinejoin="round"
+            />
+          </svg>
+        </div>
+      </motion.div>
+
+      {/* Chart */}
+      <div className="relative h-[230px] w-full sm:h-[285px]">
+        <svg
+          viewBox="0 0 1000 300"
+          fill="none"
+          xmlns="http://www.w3.org/2000/svg"
+          className="h-full w-full overflow-visible"
+          aria-hidden="true"
+        >
+          <defs>
+            <filter id="intelligence-glow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="8" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <filter id="soft-node-glow" x="-100%" y="-100%" width="300%" height="300%">
+              <feGaussianBlur stdDeviation="4" result="blur" />
+              <feMerge>
+                <feMergeNode in="blur" />
+                <feMergeNode in="SourceGraphic" />
+              </feMerge>
+            </filter>
+
+            <linearGradient id="growth-line-gradient" x1="90" y1="225" x2="955" y2="13" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FACC15" />
+              <stop offset="42%" stopColor="#D4A900" />
+              <stop offset="75%" stopColor="#FACC15" />
+              <stop offset="100%" stopColor="#FFF59D" />
+            </linearGradient>
+
+            <linearGradient id="growth-area-gradient" x1="500" y1="35" x2="500" y2="255" gradientUnits="userSpaceOnUse">
+              <stop offset="0%" stopColor="#FACC15" stopOpacity="0.22" />
+              <stop offset="55%" stopColor="#FACC15" stopOpacity="0.07" />
+              <stop offset="100%" stopColor="#FACC15" stopOpacity="0" />
+            </linearGradient>
+
+            <linearGradient id="scan-gradient" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stopColor="#FACC15" stopOpacity="0" />
+              <stop offset="50%" stopColor="#FFF59D" stopOpacity="0.7" />
+              <stop offset="100%" stopColor="#FACC15" stopOpacity="0" />
+            </linearGradient>
+
+            {/* The path and start node share the exact same starting coordinate: 90,225 */}
+            <path
+              id="premium-growth-path"
+              d="M90 225 C130 220 155 228 190 207 C225 186 252 194 285 176 C320 157 350 167 385 145 C420 123 452 137 487 112 C520 89 553 108 588 88 C620 68 650 81 685 62 C720 44 750 59 785 43 C820 27 850 39 888 25 C915 15 935 24 955 13"
+            />
+          </defs>
+
+          {/* Grid */}
+          <g opacity="0.075">
+            {[45, 90, 135, 180, 225].map((y) => (
+              <line key={`horizontal-${y}`} x1="90" y1={y} x2="955" y2={y} stroke="white" strokeDasharray="4 5" />
+            ))}
+            {[190, 320, 450, 580, 710, 840, 955].map((x) => (
+              <line key={`vertical-${x}`} x1={x} y1="25" x2={x} y2="225" stroke="white" />
+            ))}
+          </g>
+
+          {/* Gold axes */}
+          <motion.path
+            d="M90 25V225H955"
+            stroke="#FACC15"
+            strokeWidth="1.25"
+            opacity="0.55"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.15, ease: "easeInOut" }}
+          />
+
+          {/* Axis labels */}
+          <g fill="white" fontSize="10" opacity="0.3" textAnchor="end">
+            <text x="76" y="229">0</text>
+            <text x="76" y="184">25</text>
+            <text x="76" y="139">50</text>
+            <text x="76" y="94">75</text>
+            <text x="76" y="49">100</text>
+          </g>
+
+          <text x="29" y="145" fill="white" fontSize="9" opacity="0.22" textAnchor="middle" transform="rotate(-90 29 145)">
+            BUSINESS GROWTH
+          </text>
+
+          {/* Area below curve starts exactly at the origin node */}
+          <motion.path
+            d="M90 225 C130 220 155 228 190 207 C225 186 252 194 285 176 C320 157 350 167 385 145 C420 123 452 137 487 112 C520 89 553 108 588 88 C620 68 650 81 685 62 C720 44 750 59 785 43 C820 27 850 39 888 25 C915 15 935 24 955 13 L955 225 L90 225 Z"
+            fill="url(#growth-area-gradient)"
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 1.1, delay: 0.55 }}
+          />
+
+          {/* Decorative particles */}
+          {[
+            [145, 207], [238, 181], [335, 151], [430, 125], [535, 96],
+            [632, 73], [736, 52], [840, 33], [925, 20],
+          ].map(([cx, cy], index) => (
+            <motion.circle
+              key={`particle-${index}`}
+              cx={cx}
+              cy={cy}
+              r="2"
+              fill="#FACC15"
+              animate={{ opacity: [0.12, 0.72, 0.12], scale: [1, 1.8, 1] }}
+              transition={{ duration: 2.3 + index * 0.12, repeat: Infinity, delay: index * 0.12 }}
+            />
+          ))}
+
+          {/* Curve glow */}
+          <motion.use
+            href="#premium-growth-path"
+            stroke="#FACC15"
+            strokeWidth="14"
+            strokeLinecap="round"
+            opacity="0.12"
+            filter="url(#intelligence-glow)"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 2.4, ease: "easeInOut" }}
+          />
+
+          {/* Main curve */}
+          <motion.use
+            href="#premium-growth-path"
+            stroke="url(#growth-line-gradient)"
+            strokeWidth="3.2"
+            strokeLinecap="round"
+            initial={{ pathLength: 0 }}
+            whileInView={{ pathLength: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 2.4, ease: "easeInOut" }}
+          />
+
+          {/* Start node aligned exactly with M90 225 */}
+          <motion.g
+            initial={{ opacity: 0, scale: 0 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.45, delay: 0.15 }}
+            style={{ transformOrigin: "90px 225px" }}
+          >
+            <motion.circle
+              cx="90"
+              cy="225"
+              r="18"
+              fill="#FACC15"
+              opacity="0.12"
+              animate={{ r: [12, 22, 12], opacity: [0.25, 0, 0.25] }}
+              transition={{ duration: 2.2, repeat: Infinity }}
+            />
+            <circle cx="90" cy="225" r="7" fill="#111111" stroke="#FACC15" strokeWidth="2.5" />
+            <circle cx="90" cy="225" r="3.25" fill="#FFF59D" />
+          </motion.g>
+
+          {/* Milestones */}
+          {growthMilestones.map((node, index) => (
+            <motion.g
+              key={node.label}
+              initial={{ opacity: 0, scale: 0 }}
+              whileInView={{ opacity: 1, scale: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.45, delay: 0.8 + index * 0.28 }}
+              style={{ transformOrigin: `${node.x}px ${node.y}px` }}
+            >
+              <line x1={node.x} y1={node.y + 8} x2={node.x} y2="225" stroke="#FACC15" strokeWidth="1" strokeDasharray="4 4" opacity="0.3" />
+
+              <motion.circle
+                cx={node.x}
+                cy={node.y}
+                r="16"
+                stroke="#FACC15"
+                strokeWidth="1"
+                animate={{ r: [12, 22, 12], opacity: [0.35, 0, 0.35] }}
+                transition={{ duration: 2.5, repeat: Infinity, delay: index * 0.4 }}
+              />
+
+              <circle cx={node.x} cy={node.y} r="7" fill="#111111" stroke="#FACC15" strokeWidth="2" filter="url(#soft-node-glow)" />
+              <circle cx={node.x} cy={node.y} r="3" fill="#FFF59D" />
+
+              <g transform={`translate(${node.x - 39}, ${node.y - 56})`}>
+                <rect width="78" height="37" rx="7" fill="#151515" stroke="#FACC15" strokeOpacity="0.3" />
+                <text x="39" y="15" textAnchor="middle" fill="white" fontSize="9" opacity="0.6">{node.label}</text>
+                <text x="39" y="29" textAnchor="middle" fill="#FACC15" fontSize="11" fontWeight="700">{node.value}</text>
+              </g>
+            </motion.g>
+          ))}
+
+          {/* Scanner */}
+          <motion.rect
+            x="0"
+            y="25"
+            width="110"
+            height="200"
+            fill="url(#scan-gradient)"
+            opacity="0.08"
+            initial={{ x: -150 }}
+            animate={{ x: 1100 }}
+            transition={{ duration: 4, repeat: Infinity, ease: "linear", repeatDelay: 1.5 }}
+          />
+
+          {/* Moving signal */}
+          <g filter="url(#intelligence-glow)">
+            <circle r="5" fill="#FFF59D">
+              <animateMotion dur="5.5s" repeatCount="indefinite">
+                <mpath href="#premium-growth-path" />
+              </animateMotion>
+            </circle>
+            <circle r="14" fill="#FACC15" opacity="0.14">
+              <animateMotion dur="5.5s" repeatCount="indefinite">
+                <mpath href="#premium-growth-path" />
+              </animateMotion>
+            </circle>
+          </g>
+
+          {/* End node */}
+          <motion.g
+            initial={{ opacity: 0, scale: 0 }}
+            whileInView={{ opacity: 1, scale: 1 }}
+            viewport={{ once: true }}
+            transition={{ duration: 0.5, delay: 2.15 }}
+            style={{ transformOrigin: "955px 13px" }}
+          >
+            <motion.circle
+              cx="955"
+              cy="13"
+              r="18"
+              stroke="#FACC15"
+              strokeWidth="1"
+              animate={{ r: [12, 25, 12], opacity: [0.5, 0, 0.5] }}
+              transition={{ duration: 2, repeat: Infinity }}
+            />
+            <circle cx="955" cy="13" r="7" fill="#FACC15" filter="url(#soft-node-glow)" />
+            <circle cx="955" cy="13" r="3" fill="#FFF9C4" />
+          </motion.g>
+        </svg>
+      </div>
+
+      {/* Icon-based growth phases */}
+      <motion.div
+        initial={{ opacity: 0, y: 15 }}
+        whileInView={{ opacity: 1, y: 0 }}
+        viewport={{ once: true }}
+        transition={{ duration: 0.7, delay: 1.05 }}
+        className="relative mt-1 grid grid-cols-5 gap-1 border-t border-yellow-400/15 px-1 pt-5 sm:gap-4 sm:px-6"
+      >
+        <div className="absolute left-[10%] right-[10%] top-[35px] hidden border-t border-dashed border-yellow-400/20 sm:block" />
+
+        {growthPhases.map(({ label, Icon }, index) => (
+          <div key={label} className="relative z-10 flex min-w-0 flex-col items-center text-center">
+            <motion.div
+              whileHover={{ y: -4, scale: 1.04 }}
+              transition={{ duration: 0.22 }}
+              className="flex h-10 w-10 items-center justify-center rounded-xl border border-yellow-400/20 bg-[#131313] text-yellow-400 shadow-[0_0_24px_rgba(250,204,21,0.08)] sm:h-12 sm:w-12"
+            >
+              <Icon className="h-4 w-4 drop-shadow-[0_0_8px_rgba(250,204,21,0.45)] sm:h-5 sm:w-5" strokeWidth={1.7} />
+            </motion.div>
+
+            <span className="mt-2 max-w-full truncate text-[8px] font-medium text-white/45 sm:text-[10px]">
+              {label}
+            </span>
+
+            <motion.span
+              className="mt-2 h-px w-8 bg-yellow-400/60 sm:w-12"
+              initial={{ scaleX: 0 }}
+              whileInView={{ scaleX: 1 }}
+              viewport={{ once: true }}
+              transition={{ duration: 0.4, delay: 1.2 + index * 0.1 }}
+            />
+          </div>
+        ))}
+      </motion.div>
+    </div>
+  );
+}
+
 type SuccessStoryCardProps = {
   story: SuccessStory;
   index: number;
 };
-
 function SuccessStoryCard({
   story,
   index,
@@ -524,62 +746,143 @@ function SuccessStoryCard({
   return (
     <motion.article
       variants={cardVariants}
-      transition={{
-        duration: 0.6,
-      }}
-      className="group overflow-hidden border border-white/[0.08] bg-[#141414] transition duration-500 hover:-translate-y-1 hover:border-yellow-400/35 hover:bg-[#171717]"
+      transition={{ duration: 0.6 }}
+      className="
+        group
+        relative
+        isolate
+        flex
+        h-full
+        flex-col
+        overflow-hidden
+        bg-[#141414]
+        shadow-[0_0_0_1px_rgba(255,255,255,0.08)]
+        transition-shadow
+        duration-500
+        hover:shadow-[0_0_0_1px_rgba(250,204,21,0.35)]
+      "
     >
-      {/* Success Story Image */}
+      {/* Image area */}
       <a
         href={story.link}
         target="_blank"
         rel="noopener noreferrer"
         aria-label={`Open ${story.title}`}
-        className="relative block h-[260px] overflow-hidden sm:h-[300px]"
+        className="
+          relative
+          block
+          h-[260px]
+          shrink-0
+          overflow-hidden
+          bg-[#141414]
+          sm:h-[300px]
+        "
       >
         <Image
           src={story.image}
           alt={story.title}
           fill
           sizes="(max-width: 768px) 100vw, 33vw"
-          className="object-cover transition duration-700 group-hover:scale-[1.06]"
+          className="
+            block
+            select-none
+            object-cover
+            object-center
+          "
+          priority={index < 3}
         />
 
-        <div className="absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+        {/* Hover effect without scaling the image */}
+        <div
+          className="
+            pointer-events-none
+            absolute
+            inset-0
+            bg-black/0
+            transition-colors
+            duration-500
+            group-hover:bg-black/10
+          "
+        />
 
-        <div className="absolute right-5 top-5 flex h-11 w-11 items-center justify-center rounded-full border border-white/15 bg-black/50 text-white backdrop-blur-md transition duration-300 group-hover:border-yellow-400 group-hover:bg-yellow-400 group-hover:text-black">
+        {/* Permanent gradient overlay */}
+        <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-black/80 via-black/10 to-transparent" />
+
+        {/* Arrow button */}
+        <div
+          className="
+            absolute
+            right-5
+            top-5
+            z-20
+            flex
+            h-11
+            w-11
+            items-center
+            justify-center
+            rounded-full
+            border
+            border-white/15
+            bg-black/50
+            text-white
+            backdrop-blur-md
+            transition-colors
+            duration-300
+            group-hover:border-yellow-400
+            group-hover:bg-yellow-400
+            group-hover:text-black
+          "
+        >
           <ArrowRight
             size={18}
             className="transition-transform duration-300 group-hover:translate-x-1"
           />
         </div>
-
-        
       </a>
 
-      {/* Success Story Content */}
-      <div className="p-6 sm:p-7">
-        <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-yellow-400">
-          {story.category}
-        </p>
+      {/* Content overlaps image by 2px */}
+      <div
+        className="
+          relative
+          z-30
+          -mt-[2px]
+          flex
+          flex-1
+          flex-col
+          bg-[#141414]
+          p-6
+          pt-[26px]
+          sm:p-7
+          sm:pt-[30px]
+        "
+      >
+        {story.category && (
+          <p className="text-[11px] font-semibold uppercase tracking-[0.24em] text-yellow-400">
+            {story.category}
+          </p>
+        )}
 
-        <h3 className="mt-4 text-2xl font-semibold leading-tight text-white">
+        <h3
+          className={`text-2xl font-semibold leading-tight text-white ${
+            story.category ? "mt-4" : ""
+          }`}
+        >
           {story.title}
         </h3>
 
-        <p className="mt-4 text-sm leading-7 text-white/55">
+        <p className="mt-4 flex-1 text-sm leading-7 text-white/55">
           {story.description}
         </p>
 
-        {/* Result */}
+        {/* Contribution stays aligned at the bottom */}
         <div className="mt-6 flex items-center gap-3 border-t border-white/[0.08] pt-5">
-          <div className="flex h-10 w-10 items-center justify-center rounded-md bg-yellow-400/10 text-yellow-400">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-md bg-yellow-400/10 text-yellow-400">
             <ResultIcon size={18} />
           </div>
 
           <div>
             <p className="text-[10px] font-semibold uppercase tracking-[0.18em] text-white/40">
-              Our Contribution  
+              OUR CONTRIBUTION
             </p>
 
             <p className="mt-1 text-sm font-semibold text-white">
@@ -587,13 +890,10 @@ function SuccessStoryCard({
             </p>
           </div>
         </div>
-
-       
       </div>
     </motion.article>
   );
 }
-
 type PortfolioProjectCardProps = {
   project: PortfolioProject;
   index: number;
@@ -624,7 +924,7 @@ function PortfolioProjectCard({
           alt={project.title}
           fill
           sizes="(max-width: 768px) 100vw, 50vw"
-          className="object-cover transition duration-700 group-hover:scale-[1.06]"
+          className="object-cover transition duration-700 ]"
         />
 
         <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-black/5 to-transparent" />
@@ -672,19 +972,6 @@ function PortfolioProjectCard({
      
         
 
-        <a
-          href={project.link}
-          target="_blank"
-          rel="noopener noreferrer"
-          className="group/link mt-7 inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.18em] text-white transition hover:text-yellow-400"
-        >
-          View Project
-
-          <ArrowRight
-            size={15}
-            className="transition-transform duration-300 group-hover/link:translate-x-1.5"
-          />
-        </a>
       </div>
     </motion.article>
   );

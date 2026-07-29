@@ -79,8 +79,8 @@ const currencyOptions: CurrencyOption[] = [
 const contactDetails = [
   {
     title: "Email us",
-    value: "management@oncorp.us",
-    href: "mailto:management@oncorp.us",
+    value: "management@oncorporations.us",
+    href: "mailto:management@oncorporations.us",
     icon: Mail,
   },
   {

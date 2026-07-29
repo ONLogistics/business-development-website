@@ -4,7 +4,7 @@ import { useEffect, useState } from "react";
 import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
-import { Menu, X } from "lucide-react";
+import { Menu, Sparkles, UsersRound, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 
 const navigationLinks = [
@@ -20,7 +20,6 @@ const navigationLinks = [
     label: "Services",
     href: "/services",
   },
-  
   {
     label: "About",
     href: "/about",
@@ -63,7 +62,7 @@ export default function Navbar() {
         >
           <Image
             src="/images/ON.png"
-            alt="ON company logo"
+            alt="ON Corporations logo"
             fill
             priority
             sizes="96px"
@@ -72,7 +71,7 @@ export default function Navbar() {
         </Link>
 
         {/* Desktop Navigation */}
-        <nav className="hidden items-center gap-10 md:flex">
+        <nav className="hidden items-center gap-8 md:flex">
           {navigationLinks.map((link) => {
             const active = isActiveLink(link.href);
 
@@ -98,13 +97,56 @@ export default function Navbar() {
           })}
         </nav>
 
-        {/* Desktop Contact Button */}
-        <a
-          href="/contact#contact-form"
-          className="hidden rounded-md bg-yellow-400 px-6 py-3 text-sm font-semibold text-black transition duration-300 hover:bg-yellow-300 md:inline-flex"
-        >
-          Contact Us
-        </a>
+        {/* Desktop Action Buttons */}
+        <div className="hidden items-center gap-3 md:flex">
+          {/* Remote Team Button */}
+          <Link
+            href="/services?phase=4"
+            className="group relative inline-flex items-center justify-center overflow-hidden rounded-md border border-yellow-400/45 bg-yellow-400/[0.08] px-5 py-3 text-sm font-semibold text-yellow-300 shadow-[0_0_20px_rgba(250,204,21,0.15)] transition duration-300 hover:border-yellow-300 hover:bg-yellow-400 hover:text-black hover:shadow-[0_0_35px_rgba(250,204,21,0.4)]"
+          >
+            {/* Animated background glow */}
+            <motion.span
+              aria-hidden="true"
+              className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-300/25 to-transparent"
+              animate={{
+                x: ["-140%", "180%"],
+              }}
+              transition={{
+                duration: 2.8,
+                repeat: Infinity,
+                repeatDelay: 1,
+                ease: "easeInOut",
+              }}
+            />
+
+            {/* Pulsing glow */}
+            <span className="absolute inset-0 rounded-md shadow-[inset_0_0_18px_rgba(250,204,21,0.08)] transition group-hover:shadow-[inset_0_0_20px_rgba(255,255,255,0.18)]" />
+
+            <span className="relative z-10 flex items-center gap-2">
+              <span className="relative flex h-2 w-2">
+                <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow-400 opacity-70" />
+                <span className="relative inline-flex h-2 w-2 rounded-full bg-yellow-400 group-hover:bg-black" />
+              </span>
+
+              <UsersRound size={16} />
+
+              Remote Team
+
+              <Sparkles
+                size={14}
+                className="transition-transform duration-300 group-hover:rotate-12 group-hover:scale-110"
+              />
+            </span>
+          </Link>
+
+          {/* Contact Button */}
+          <a
+            href="/contact#contact-form"
+            className="rounded-md bg-yellow-400 px-6 py-3 text-sm font-semibold text-black transition duration-300 hover:bg-yellow-300"
+          >
+            Contact Us
+          </a>
+        </div>
 
         {/* Mobile Menu Button */}
         <button
@@ -161,10 +203,45 @@ export default function Navbar() {
                 );
               })}
 
+              {/* Mobile Remote Team Button */}
+              <Link
+                href="/services?phase=4"
+                onClick={closeMenu}
+                className="group relative mt-6 flex items-center justify-center overflow-hidden rounded-md border border-yellow-400/50 bg-yellow-400/[0.08] px-6 py-3.5 text-sm font-semibold text-yellow-300 shadow-[0_0_25px_rgba(250,204,21,0.15)] transition hover:bg-yellow-400 hover:text-black"
+              >
+                <motion.span
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-300/25 to-transparent"
+                  animate={{
+                    x: ["-140%", "180%"],
+                  }}
+                  transition={{
+                    duration: 2.8,
+                    repeat: Infinity,
+                    repeatDelay: 1,
+                    ease: "easeInOut",
+                  }}
+                />
+
+                <span className="relative z-10 flex items-center gap-2">
+                  <span className="relative flex h-2 w-2">
+                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow-400 opacity-70" />
+                    <span className="relative inline-flex h-2 w-2 rounded-full bg-yellow-400 group-hover:bg-black" />
+                  </span>
+
+                  <UsersRound size={17} />
+
+                  Explore Remote Team
+
+                  <Sparkles size={14} />
+                </span>
+              </Link>
+
+              {/* Mobile Contact Button */}
               <a
                 href="/contact#contact-form"
                 onClick={closeMenu}
-                className="mt-6 flex justify-center rounded-md bg-yellow-400 px-6 py-3 text-sm font-semibold text-black transition hover:bg-yellow-300"
+                className="mt-3 flex justify-center rounded-md bg-yellow-400 px-6 py-3 text-sm font-semibold text-black transition hover:bg-yellow-300"
               >
                 Contact Us
               </a>

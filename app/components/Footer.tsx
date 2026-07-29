@@ -102,7 +102,7 @@ export default function Footer() {
               href="mailto:management@oncorp.us"
               className="block break-all transition hover:text-yellow-400"
             >
-              management@oncorp.us
+              management@oncorporations.us
             </a>
 
             <a
