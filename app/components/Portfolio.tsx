@@ -125,9 +125,9 @@ const cardVariants = {
 
 export default function Portfolio() {
   return (
-    <main className="overflow-hidden bg-[#101010] text-white">
+    <main className="overflow-x-hidden bg-[#101010] text-white">
       {/* Hero Section */}
-      <section className="relative flex min-h-[520px] items-center overflow-hidden border-b border-white/10 px-6 pb-20 pt-32 sm:min-h-[600px] lg:min-h-[680px] lg:px-10">
+      <section className="relative flex min-h-[520px] items-center overflow-hidden border-b border-white/10 px-4 pb-20 pt-32 sm:min-h-[600px] sm:px-6 lg:min-h-[680px] lg:px-10">
         {/* Background Glow */}
         <div className="absolute left-1/2 top-1/2 h-[480px] w-[850px] -translate-x-1/2 -translate-y-1/2 rounded-full bg-yellow-400/[0.035] blur-[120px]" />
 
@@ -452,11 +452,12 @@ function GrowthIntelligenceGraph() {
       </motion.div>
 
       {/* Chart */}
-      <div className="relative h-[230px] w-full sm:h-[285px]">
+      <div className="relative h-[260px] w-full sm:h-[285px]">
         <svg
-          viewBox="0 0 1000 300"
+          viewBox="0 -50 1000 350"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
+          preserveAspectRatio="xMidYMid meet"
           className="h-full w-full overflow-visible"
           aria-hidden="true"
         >
@@ -592,11 +593,10 @@ function GrowthIntelligenceGraph() {
 
           {/* Start node aligned exactly with M90 225 */}
           <motion.g
-            initial={{ opacity: 0, scale: 0 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
             transition={{ duration: 0.45, delay: 0.15 }}
-            style={{ transformOrigin: "90px 225px" }}
           >
             <motion.circle
               cx="90"
@@ -615,11 +615,10 @@ function GrowthIntelligenceGraph() {
           {growthMilestones.map((node, index) => (
             <motion.g
               key={node.label}
-              initial={{ opacity: 0, scale: 0 }}
-              whileInView={{ opacity: 1, scale: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.45, delay: 0.8 + index * 0.28 }}
-              style={{ transformOrigin: `${node.x}px ${node.y}px` }}
+              initial={{ opacity: 0, y: 8 }}
+              whileInView={{ opacity: 1, y: 0 }}
+              viewport={{ once: true, amount: 0.15 }}
+              transition={{ duration: 0.45, delay: 0.55 + index * 0.18 }}
             >
               <line x1={node.x} y1={node.y + 8} x2={node.x} y2="225" stroke="#FACC15" strokeWidth="1" strokeDasharray="4 4" opacity="0.3" />
 
@@ -636,10 +635,35 @@ function GrowthIntelligenceGraph() {
               <circle cx={node.x} cy={node.y} r="7" fill="#111111" stroke="#FACC15" strokeWidth="2" filter="url(#soft-node-glow)" />
               <circle cx={node.x} cy={node.y} r="3" fill="#FFF59D" />
 
-              <g transform={`translate(${node.x - 39}, ${node.y - 56})`}>
-                <rect width="78" height="37" rx="7" fill="#151515" stroke="#FACC15" strokeOpacity="0.3" />
-                <text x="39" y="15" textAnchor="middle" fill="white" fontSize="9" opacity="0.6">{node.label}</text>
-                <text x="39" y="29" textAnchor="middle" fill="#FACC15" fontSize="11" fontWeight="700">{node.value}</text>
+              <g transform={`translate(${node.x - 44}, ${node.y - 62})`}>
+                <rect
+                  width="88"
+                  height="42"
+                  rx="8"
+                  fill="#151515"
+                  stroke="#FACC15"
+                  strokeOpacity="0.38"
+                />
+                <text
+                  x="44"
+                  y="17"
+                  textAnchor="middle"
+                  fill="white"
+                  fontSize="10"
+                  opacity="0.68"
+                >
+                  {node.label}
+                </text>
+                <text
+                  x="44"
+                  y="33"
+                  textAnchor="middle"
+                  fill="#FACC15"
+                  fontSize="12"
+                  fontWeight="700"
+                >
+                  {node.value}
+                </text>
               </g>
             </motion.g>
           ))}
@@ -673,11 +697,10 @@ function GrowthIntelligenceGraph() {
 
           {/* End node */}
           <motion.g
-            initial={{ opacity: 0, scale: 0 }}
-            whileInView={{ opacity: 1, scale: 1 }}
+            initial={{ opacity: 0 }}
+            whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 2.15 }}
-            style={{ transformOrigin: "955px 13px" }}
+            transition={{ duration: 0.5, delay: 1.35 }}
           >
             <motion.circle
               cx="955"
