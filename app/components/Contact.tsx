@@ -2,9 +2,7 @@
 
 import { FormEvent, useState } from "react";
 import Image from "next/image";
-import Footer from "./Footer";
 import {
-  ArrowRight,
   ChevronDown,
   Clock3,
   Mail,
@@ -26,6 +24,14 @@ type CurrencyOption = {
   maximum: number;
   initialMaximum: number;
   step: number;
+};
+
+type ContactDetail = {
+  title: string;
+  value: string;
+  href: string;
+  external: boolean;
+  icon: typeof Mail;
 };
 
 const currencyOptions: CurrencyOption[] = [
@@ -56,7 +62,7 @@ const currencyOptions: CurrencyOption[] = [
     initialMaximum: 5000,
     step: 500,
   },
-   {
+  {
     code: "CNY",
     label: "Chinese Yuan (¥)",
     locale: "zh-CN",
@@ -76,23 +82,26 @@ const currencyOptions: CurrencyOption[] = [
   },
 ];
 
-const contactDetails = [
+const contactDetails: ContactDetail[] = [
   {
     title: "Email us",
     value: "management@oncorporations.us",
-    href: "mailto:management@oncorporations.us",
+    href: "https://mail.google.com/mail/?view=cm&fs=1&to=management@oncorporations.us",
+    external: true,
     icon: Mail,
   },
   {
     title: "Call us",
     value: "+1 (213) 444-4556",
     href: "tel:+12134444556",
+    external: false,
     icon: Phone,
   },
   {
     title: "Visit us",
     value: "Los Angeles, CA",
     href: "#contact-form",
+    external: false,
     icon: MapPin,
   },
 ];
@@ -134,16 +143,21 @@ export default function Contact() {
   const defaultCurrency = currencyOptions[0];
 
   const [activeFaq, setActiveFaq] = useState<number | null>(0);
+
   const [currency, setCurrency] = useState<CurrencyCode>(
     defaultCurrency.code
   );
+
   const [minimumBudget, setMinimumBudget] = useState(
     defaultCurrency.minimum
   );
+
   const [maximumBudget, setMaximumBudget] = useState(
     defaultCurrency.initialMaximum
   );
+
   const [isSubmitting, setIsSubmitting] = useState(false);
+
   const [formStatus, setFormStatus] = useState<{
     type: "success" | "error" | "";
     message: string;
@@ -183,10 +197,12 @@ export default function Contact() {
     event.preventDefault();
 
     const formElement = event.currentTarget;
+
     const accessKey =
       process.env.NEXT_PUBLIC_WEB3FORMS_ACCESS_KEY?.trim() ?? "";
 
     setIsSubmitting(true);
+
     setFormStatus({
       type: "",
       message: "",
@@ -198,6 +214,7 @@ export default function Contact() {
         message:
           "The contact form is not configured yet. Please add the Web3Forms access key.",
       });
+
       setIsSubmitting(false);
       return;
     }
@@ -205,23 +222,29 @@ export default function Contact() {
     const formData = new FormData(formElement);
 
     formData.append("access_key", accessKey);
+
     formData.append(
       "subject",
       "New website enquiry from ON CORPORATIONS"
     );
+
     formData.append("from_name", "ON CORPORATIONS Website");
 
     formData.set("budget_currency", currency);
+
     formData.set(
       "budget_range",
       `${formatBudget(minimumBudget)} - ${formatBudget(maximumBudget)}`
     );
 
     try {
-      const response = await fetch("https://api.web3forms.com/submit", {
-        method: "POST",
-        body: formData,
-      });
+      const response = await fetch(
+        "https://api.web3forms.com/submit",
+        {
+          method: "POST",
+          body: formData,
+        }
+      );
 
       const result = (await response.json()) as {
         success?: boolean;
@@ -243,6 +266,7 @@ export default function Contact() {
       formElement.reset();
 
       const initialCurrency = currencyOptions[0];
+
       setCurrency(initialCurrency.code);
       setMinimumBudget(initialCurrency.minimum);
       setMaximumBudget(initialCurrency.initialMaximum);
@@ -276,18 +300,35 @@ export default function Contact() {
 
         <div className="relative z-10 mx-auto max-w-7xl px-6 text-center lg:px-10">
           <motion.h1
-            initial={{ opacity: 0, y: 25 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7 }}
+            initial={{
+              opacity: 0,
+              y: 25,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.7,
+            }}
             className="text-4xl font-black uppercase tracking-[0.1em] text-white sm:text-5xl md:text-7xl md:tracking-[0.15em]"
           >
             Contact Us
           </motion.h1>
 
           <motion.p
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.15 }}
+            initial={{
+              opacity: 0,
+              y: 15,
+            }}
+            animate={{
+              opacity: 1,
+              y: 0,
+            }}
+            transition={{
+              duration: 0.7,
+              delay: 0.15,
+            }}
             className="mx-auto mt-6 max-w-2xl text-base text-gray-300 sm:text-lg"
           >
             Let&apos;s build something
@@ -295,9 +336,16 @@ export default function Contact() {
           </motion.p>
 
           <motion.p
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.7, delay: 0.3 }}
+            initial={{
+              opacity: 0,
+            }}
+            animate={{
+              opacity: 1,
+            }}
+            transition={{
+              duration: 0.7,
+              delay: 0.3,
+            }}
             className="mx-auto mt-5 max-w-2xl text-sm leading-7 text-white/60 sm:text-base"
           >
             Tell us about your business, challenges, and goals. Our team will
@@ -316,13 +364,29 @@ export default function Contact() {
               <motion.a
                 key={detail.title}
                 href={detail.href}
-                initial={{ opacity: 0, y: 25 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: index * 0.1 }}
-                className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-5 transition hover:border-yellow-400/40 hover:bg-white/[0.06]"
+                target={detail.external ? "_blank" : undefined}
+                rel={
+                  detail.external
+                    ? "noopener noreferrer"
+                    : undefined
+                }
+                initial={{
+                  opacity: 0,
+                  y: 25,
+                }}
+                whileInView={{
+                  opacity: 1,
+                  y: 0,
+                }}
+                viewport={{
+                  once: true,
+                }}
+                transition={{
+                  delay: index * 0.1,
+                }}
+                className="group flex items-center gap-4 rounded-xl border border-white/10 bg-white/[0.03] p-5 transition duration-300 hover:border-yellow-400/40 hover:bg-white/[0.06]"
               >
-                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-yellow-400 text-black">
+                <div className="flex h-11 w-11 shrink-0 items-center justify-center rounded-lg bg-yellow-400 text-black transition-transform duration-300 group-hover:scale-105">
                   <Icon size={20} />
                 </div>
 
@@ -331,7 +395,7 @@ export default function Contact() {
                     {detail.title}
                   </p>
 
-                  <p className="mt-1 break-all text-sm font-medium text-white/85 sm:break-normal">
+                  <p className="mt-1 break-all text-sm font-medium text-white/85 transition-colors duration-300 group-hover:text-yellow-400 sm:break-normal">
                     {detail.value}
                   </p>
                 </div>
@@ -342,12 +406,23 @@ export default function Contact() {
       </section>
 
       {/* Contact Form */}
-      <section id="contact-form" className="scroll-mt-24 py-24">
+      <section
+        id="contact-form"
+        className="scroll-mt-24 py-24"
+      >
         <div className="mx-auto grid max-w-7xl gap-14 px-6 lg:grid-cols-[0.8fr_1.2fr] lg:px-10">
           <motion.div
-            initial={{ opacity: 0, x: -35 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            initial={{
+              opacity: 0,
+              x: -35,
+            }}
+            whileInView={{
+              opacity: 1,
+              x: 0,
+            }}
+            viewport={{
+              once: true,
+            }}
           >
             <p className="font-semibold uppercase tracking-[0.3em] text-yellow-400">
               Start a conversation
@@ -387,7 +462,9 @@ export default function Contact() {
                 />
 
                 <div>
-                  <h3 className="font-semibold">Working remotely</h3>
+                  <h3 className="font-semibold">
+                    Working remotely
+                  </h3>
 
                   <p className="mt-1 text-sm text-white/50">
                     Available for local and international projects.
@@ -398,9 +475,17 @@ export default function Contact() {
           </motion.div>
 
           <motion.form
-            initial={{ opacity: 0, x: 35 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
+            initial={{
+              opacity: 0,
+              x: 35,
+            }}
+            whileInView={{
+              opacity: 1,
+              x: 0,
+            }}
+            viewport={{
+              once: true,
+            }}
             onSubmit={handleSubmit}
             className="rounded-2xl border border-white/10 bg-[#171717] p-5 shadow-2xl sm:p-6 md:p-9"
           >
@@ -451,21 +536,26 @@ export default function Contact() {
                 <option value="Business Strategy">
                   Business Strategy
                 </option>
-                <option value="Product Manufacturing ">
-                  Product Manufacturing 
+
+                <option value="Product Manufacturing">
+                  Product Manufacturing
                 </option>
 
                 <option value="Web Development">
                   Web Development
                 </option>
+
                 <option value="App Development">
                   App Development
                 </option>
+
                 <option value="Software Development">
                   Software Development
                 </option>
 
-                <option value="Brand Identity">Brand Identity</option>
+                <option value="Brand Identity">
+                  Brand Identity
+                </option>
 
                 <option value="Digital Marketing">
                   Digital Marketing
@@ -473,6 +563,10 @@ export default function Contact() {
 
                 <option value="Business Consulting">
                   Business Consulting
+                </option>
+
+                <option value="Remote Team">
+                  Remote Team
                 </option>
 
                 <option value="Other">Other</option>
@@ -526,10 +620,23 @@ export default function Contact() {
               {formStatus.message && (
                 <motion.p
                   key={`${formStatus.type}-${formStatus.message}`}
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -8 }}
-                  role={formStatus.type === "error" ? "alert" : "status"}
+                  initial={{
+                    opacity: 0,
+                    y: 8,
+                  }}
+                  animate={{
+                    opacity: 1,
+                    y: 0,
+                  }}
+                  exit={{
+                    opacity: 0,
+                    y: -8,
+                  }}
+                  role={
+                    formStatus.type === "error"
+                      ? "alert"
+                      : "status"
+                  }
                   aria-live="polite"
                   className={`mt-4 rounded-lg border px-4 py-3 text-sm leading-6 ${
                     formStatus.type === "success"
@@ -558,13 +665,22 @@ export default function Contact() {
         <div className="absolute inset-0 bg-black/70" />
 
         <div className="relative z-10 mx-auto max-w-4xl px-6 text-center">
-         <h3 className="text-4xl font-black text-white sm:text-5xl md:text-2xl">
-  Frequently Asked Questions
-</h3  >
+          <h3 className="text-3xl font-black text-white sm:text-4xl md:text-5xl">
+            Frequently Asked Questions
+          </h3>
 
-<p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/60 sm:text-base">
-  Still you have any question?Contact our Team via management@oncorp.us
-</p>
+          <p className="mx-auto mt-4 max-w-2xl text-sm leading-7 text-white/60 sm:text-base">
+            Still have a question? Contact our team at{" "}
+            <a
+              href="https://mail.google.com/mail/?view=cm&fs=1&to=management@oncorporations.us"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-yellow-400 transition hover:text-yellow-300"
+            >
+              management@oncorporations.us
+            </a>
+            .
+          </p>
         </div>
       </section>
 
@@ -581,7 +697,10 @@ export default function Contact() {
               >
                 <button
                   type="button"
-                  onClick={() => setActiveFaq(isOpen ? null : index)}
+                  onClick={() =>
+                    setActiveFaq(isOpen ? null : index)
+                  }
+                  aria-expanded={isOpen}
                   className="flex w-full items-center justify-between gap-5 py-6 text-left"
                 >
                   <span className="font-medium text-white/85">
@@ -627,9 +746,6 @@ export default function Contact() {
           })}
         </div>
       </section>
-
-     
-    
     </main>
   );
 }
@@ -655,7 +771,12 @@ function BudgetRange({
     currencyOptions.find((option) => option.code === currency) ??
     currencyOptions[0];
 
-  const { minimum, maximum, step, locale } = selectedCurrency;
+  const {
+    minimum,
+    maximum,
+    step,
+    locale,
+  } = selectedCurrency;
 
   const minimumPosition =
     ((minimumBudget - minimum) / (maximum - minimum)) * 100;
@@ -672,12 +793,20 @@ function BudgetRange({
   }
 
   function handleMinimumChange(value: number) {
-    const safeValue = Math.min(value, maximumBudget - step);
+    const safeValue = Math.min(
+      value,
+      maximumBudget - step
+    );
+
     onMinimumBudgetChange(safeValue);
   }
 
   function handleMaximumChange(value: number) {
-    const safeValue = Math.max(value, minimumBudget + step);
+    const safeValue = Math.max(
+      value,
+      minimumBudget + step
+    );
+
     onMaximumBudgetChange(safeValue);
   }
 
@@ -695,17 +824,24 @@ function BudgetRange({
         </div>
 
         <label>
-          <span className="sr-only">Select currency</span>
+          <span className="sr-only">
+            Select currency
+          </span>
 
           <select
             value={currency}
             onChange={(event) =>
-              onCurrencyChange(event.target.value as CurrencyCode)
+              onCurrencyChange(
+                event.target.value as CurrencyCode
+              )
             }
             className="w-full rounded-lg border border-white/10 bg-[#101010] px-4 py-2.5 text-sm text-white outline-none transition focus:border-yellow-400 sm:w-[145px]"
           >
             {currencyOptions.map((option) => (
-              <option key={option.code} value={option.code}>
+              <option
+                key={option.code}
+                value={option.code}
+              >
                 {option.label}
               </option>
             ))}
@@ -713,7 +849,11 @@ function BudgetRange({
         </label>
       </div>
 
-      <input type="hidden" name="currency" value={currency} />
+      <input
+        type="hidden"
+        name="currency"
+        value={currency}
+      />
 
       <input
         type="hidden"
@@ -729,10 +869,8 @@ function BudgetRange({
 
       <div className="mt-8 px-1 sm:px-3">
         <div className="relative h-7">
-          {/* Inactive range line */}
           <div className="absolute left-0 top-1/2 h-[3px] w-full -translate-y-1/2 rounded-full bg-white/15" />
 
-          {/* Selected range line */}
           <div
             className="absolute top-1/2 h-[3px] -translate-y-1/2 rounded-full bg-yellow-400"
             style={{
@@ -741,7 +879,6 @@ function BudgetRange({
             }}
           />
 
-          {/* Minimum slider */}
           <input
             type="range"
             min={minimum}
@@ -749,13 +886,14 @@ function BudgetRange({
             step={step}
             value={minimumBudget}
             onChange={(event) =>
-              handleMinimumChange(Number(event.target.value))
+              handleMinimumChange(
+                Number(event.target.value)
+              )
             }
             aria-label="Minimum budget"
             className="budget-range budget-range-min absolute inset-0 h-7 w-full"
           />
 
-          {/* Maximum slider */}
           <input
             type="range"
             min={minimum}
@@ -763,7 +901,9 @@ function BudgetRange({
             step={step}
             value={maximumBudget}
             onChange={(event) =>
-              handleMaximumChange(Number(event.target.value))
+              handleMaximumChange(
+                Number(event.target.value)
+              )
             }
             aria-label="Maximum budget"
             className="budget-range budget-range-max absolute inset-0 h-7 w-full"
@@ -896,11 +1036,13 @@ function BudgetRange({
         }
 
         .budget-range:focus-visible::-webkit-slider-thumb {
-          box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2);
+          box-shadow:
+            0 0 0 4px rgba(250, 204, 21, 0.2);
         }
 
         .budget-range:focus-visible::-moz-range-thumb {
-          box-shadow: 0 0 0 4px rgba(250, 204, 21, 0.2);
+          box-shadow:
+            0 0 0 4px rgba(250, 204, 21, 0.2);
         }
       `}</style>
     </div>
@@ -929,7 +1071,9 @@ function Input({
       <input
         type={type}
         name={name}
-        required={name === "name" || name === "email"}
+        required={
+          name === "name" || name === "email"
+        }
         placeholder={placeholder}
         className="w-full rounded-lg border border-white/10 bg-[#101010] px-4 py-3.5 text-sm text-white outline-none transition placeholder:text-white/25 focus:border-yellow-400"
       />

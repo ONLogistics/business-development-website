@@ -1,6 +1,7 @@
 "use client";
 
 import Link from "next/link";
+import { ArrowRight } from "lucide-react";
 import { motion } from "framer-motion";
 
 export default function Hero() {
@@ -378,6 +379,38 @@ export default function Hero() {
               delay: 0.65,
             }}
           >
+            <Link
+  href="/services?phase=4"
+  className="group relative inline-flex items-center justify-center overflow-hidden rounded-md border border-yellow-400/50 bg-yellow-400/[0.08] px-6 py-3.5 text-sm font-semibold text-yellow-300 shadow-[0_0_25px_rgba(250,204,21,0.18)] transition duration-300 hover:border-yellow-300 hover:bg-yellow-400 hover:text-black hover:shadow-[0_0_40px_rgba(250,204,21,0.4)]"
+>
+  <motion.span
+    aria-hidden="true"
+    className="absolute inset-0 bg-gradient-to-r from-transparent via-yellow-300/25 to-transparent"
+    animate={{
+      x: ["-140%", "180%"],
+    }}
+    transition={{
+      duration: 2.8,
+      repeat: Infinity,
+      repeatDelay: 1,
+      ease: "easeInOut",
+    }}
+  />
+
+  <span className="relative z-10 flex items-center gap-2">
+    <span className="relative flex h-2 w-2">
+      <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow-400 opacity-70" />
+      <span className="relative inline-flex h-2 w-2 rounded-full bg-yellow-400 group-hover:bg-black" />
+    </span>
+
+    Remote Team
+
+    <ArrowRight
+      size={16}
+      className="transition-transform duration-300 group-hover:translate-x-1"
+    />
+  </span>
+</Link>
             <Link
               href="/contact#contact-form"
               className="
