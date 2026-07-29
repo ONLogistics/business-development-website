@@ -393,35 +393,79 @@ export default function Portfolio() {
   );
 }
 
-
 const growthPhases = [
-  { label: "Foundation", Icon: Landmark },
-  { label: "Momentum", Icon: ChartNoAxesCombined },
-  { label: "Expansion", Icon: Rocket },
-  { label: "Acceleration", Icon: Zap },
-  { label: "Leadership", Icon: Crown },
+  {
+    label: "Foundation",
+    Icon: Landmark,
+  },
+  {
+    label: "Momentum",
+    Icon: ChartNoAxesCombined,
+  },
+  {
+    label: "Expansion",
+    Icon: Rocket,
+  },
+  {
+    label: "Acceleration",
+    Icon: Zap,
+  },
+  {
+    label: "Leadership",
+    Icon: Crown,
+  },
 ];
 
 const growthMilestones = [
-  { x: 285, y: 176, label: "Launch", value: "+120%" },
-  { x: 487, y: 112, label: "Scale", value: "+280%" },
-  { x: 685, y: 62, label: "Growth", value: "+430%" },
-  { x: 888, y: 25, label: "Impact", value: "+620%" },
+  {
+    x: 285,
+    y: 176,
+    label: "Launch",
+    value: "+120%",
+  },
+  {
+    x: 487,
+    y: 112,
+    label: "Scale",
+    value: "+280%",
+  },
+  {
+    x: 685,
+    y: 62,
+    label: "Growth",
+    value: "+430%",
+  },
+  {
+    x: 888,
+    y: 25,
+    label: "Impact",
+    value: "+620%",
+  },
 ];
 
 function GrowthIntelligenceGraph() {
   return (
     <div className="relative mx-auto mt-10 w-full max-w-5xl">
-      {/* Status badge */}
+      {/* Status Badge */}
       <motion.div
-        initial={{ opacity: 0, x: 18 }}
-        animate={{ opacity: 1, x: 0 }}
-        transition={{ duration: 0.6, delay: 0.45 }}
+        initial={{
+          opacity: 0,
+          x: 18,
+        }}
+        animate={{
+          opacity: 1,
+          x: 0,
+        }}
+        transition={{
+          duration: 0.6,
+          delay: 0.45,
+        }}
         className="mb-5 flex justify-center sm:justify-end"
       >
         <div className="flex items-center gap-3 rounded-xl border border-yellow-400/25 bg-black/70 px-4 py-3 shadow-[0_0_30px_rgba(250,204,21,0.08)] backdrop-blur-md">
           <span className="relative flex h-2.5 w-2.5">
             <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-yellow-400 opacity-60" />
+
             <span className="relative inline-flex h-2.5 w-2.5 rounded-full bg-yellow-400" />
           </span>
 
@@ -429,6 +473,7 @@ function GrowthIntelligenceGraph() {
             <p className="text-[9px] font-semibold uppercase tracking-[0.2em] text-white/80 sm:text-[10px]">
               Growth Signal Active
             </p>
+
             <p className="mt-0.5 text-[9px] text-white/35">
               Real-time business intelligence
             </p>
@@ -452,52 +497,135 @@ function GrowthIntelligenceGraph() {
       </motion.div>
 
       {/* Chart */}
-      <div className="relative h-[260px] w-full sm:h-[285px]">
+      <div className="relative h-[300px] w-full sm:h-[310px] md:h-[330px]">
         <svg
-          viewBox="0 -50 1000 350"
+          viewBox="0 -45 1000 345"
+          preserveAspectRatio="xMidYMid meet"
           fill="none"
           xmlns="http://www.w3.org/2000/svg"
-          preserveAspectRatio="xMidYMid meet"
-          className="h-full w-full overflow-visible"
-          aria-hidden="true"
+          className="block h-full w-full overflow-visible"
+          aria-label="Business growth chart"
+          role="img"
         >
           <defs>
-            <filter id="intelligence-glow" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="8" result="blur" />
+            <filter
+              id="intelligence-glow"
+              x="-100%"
+              y="-100%"
+              width="300%"
+              height="300%"
+            >
+              <feGaussianBlur
+                stdDeviation="8"
+                result="blur"
+              />
+
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
 
-            <filter id="soft-node-glow" x="-100%" y="-100%" width="300%" height="300%">
-              <feGaussianBlur stdDeviation="4" result="blur" />
+            <filter
+              id="soft-node-glow"
+              x="-100%"
+              y="-100%"
+              width="300%"
+              height="300%"
+            >
+              <feGaussianBlur
+                stdDeviation="4"
+                result="blur"
+              />
+
               <feMerge>
                 <feMergeNode in="blur" />
                 <feMergeNode in="SourceGraphic" />
               </feMerge>
             </filter>
 
-            <linearGradient id="growth-line-gradient" x1="90" y1="225" x2="955" y2="13" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FACC15" />
-              <stop offset="42%" stopColor="#D4A900" />
-              <stop offset="75%" stopColor="#FACC15" />
-              <stop offset="100%" stopColor="#FFF59D" />
+            <linearGradient
+              id="growth-line-gradient"
+              x1="90"
+              y1="225"
+              x2="955"
+              y2="13"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop
+                offset="0%"
+                stopColor="#FACC15"
+              />
+
+              <stop
+                offset="42%"
+                stopColor="#D4A900"
+              />
+
+              <stop
+                offset="75%"
+                stopColor="#FACC15"
+              />
+
+              <stop
+                offset="100%"
+                stopColor="#FFF59D"
+              />
             </linearGradient>
 
-            <linearGradient id="growth-area-gradient" x1="500" y1="35" x2="500" y2="255" gradientUnits="userSpaceOnUse">
-              <stop offset="0%" stopColor="#FACC15" stopOpacity="0.22" />
-              <stop offset="55%" stopColor="#FACC15" stopOpacity="0.07" />
-              <stop offset="100%" stopColor="#FACC15" stopOpacity="0" />
+            <linearGradient
+              id="growth-area-gradient"
+              x1="500"
+              y1="35"
+              x2="500"
+              y2="255"
+              gradientUnits="userSpaceOnUse"
+            >
+              <stop
+                offset="0%"
+                stopColor="#FACC15"
+                stopOpacity="0.22"
+              />
+
+              <stop
+                offset="55%"
+                stopColor="#FACC15"
+                stopOpacity="0.07"
+              />
+
+              <stop
+                offset="100%"
+                stopColor="#FACC15"
+                stopOpacity="0"
+              />
             </linearGradient>
 
-            <linearGradient id="scan-gradient" x1="0" y1="0" x2="1" y2="0">
-              <stop offset="0%" stopColor="#FACC15" stopOpacity="0" />
-              <stop offset="50%" stopColor="#FFF59D" stopOpacity="0.7" />
-              <stop offset="100%" stopColor="#FACC15" stopOpacity="0" />
+            <linearGradient
+              id="scan-gradient"
+              x1="0"
+              y1="0"
+              x2="1"
+              y2="0"
+            >
+              <stop
+                offset="0%"
+                stopColor="#FACC15"
+                stopOpacity="0"
+              />
+
+              <stop
+                offset="50%"
+                stopColor="#FFF59D"
+                stopOpacity="0.7"
+              />
+
+              <stop
+                offset="100%"
+                stopColor="#FACC15"
+                stopOpacity="0"
+              />
             </linearGradient>
 
-            {/* The path and start node share the exact same starting coordinate: 90,225 */}
             <path
               id="premium-growth-path"
               d="M90 225 C130 220 155 228 190 207 C225 186 252 194 285 176 C320 157 350 167 385 145 C420 123 452 137 487 112 C520 89 553 108 588 88 C620 68 650 81 685 62 C720 44 750 59 785 43 C820 27 850 39 888 25 C915 15 935 24 955 13"
@@ -507,52 +635,137 @@ function GrowthIntelligenceGraph() {
           {/* Grid */}
           <g opacity="0.075">
             {[45, 90, 135, 180, 225].map((y) => (
-              <line key={`horizontal-${y}`} x1="90" y1={y} x2="955" y2={y} stroke="white" strokeDasharray="4 5" />
+              <line
+                key={`horizontal-${y}`}
+                x1="90"
+                y1={y}
+                x2="955"
+                y2={y}
+                stroke="white"
+                strokeDasharray="4 5"
+              />
             ))}
-            {[190, 320, 450, 580, 710, 840, 955].map((x) => (
-              <line key={`vertical-${x}`} x1={x} y1="25" x2={x} y2="225" stroke="white" />
-            ))}
+
+            {[190, 320, 450, 580, 710, 840, 955].map(
+              (x) => (
+                <line
+                  key={`vertical-${x}`}
+                  x1={x}
+                  y1="25"
+                  x2={x}
+                  y2="225"
+                  stroke="white"
+                />
+              )
+            )}
           </g>
 
-          {/* Gold axes */}
+          {/* Gold Axes */}
           <motion.path
             d="M90 25V225H955"
             stroke="#FACC15"
             strokeWidth="1.25"
             opacity="0.55"
-            initial={{ pathLength: 0 }}
-            whileInView={{ pathLength: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.15, ease: "easeInOut" }}
+            initial={{
+              pathLength: 0,
+            }}
+            whileInView={{
+              pathLength: 1,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 1.15,
+              ease: "easeInOut",
+            }}
           />
 
-          {/* Axis labels */}
-          <g fill="white" fontSize="10" opacity="0.3" textAnchor="end">
-            <text x="76" y="229">0</text>
-            <text x="76" y="184">25</text>
-            <text x="76" y="139">50</text>
-            <text x="76" y="94">75</text>
-            <text x="76" y="49">100</text>
+          {/* Axis Values */}
+          <g
+            fill="white"
+            fontSize="10"
+            opacity="0.3"
+            textAnchor="end"
+          >
+            <text
+              x="76"
+              y="229"
+            >
+              0
+            </text>
+
+            <text
+              x="76"
+              y="184"
+            >
+              25
+            </text>
+
+            <text
+              x="76"
+              y="139"
+            >
+              50
+            </text>
+
+            <text
+              x="76"
+              y="94"
+            >
+              75
+            </text>
+
+            <text
+              x="76"
+              y="49"
+            >
+              100
+            </text>
           </g>
 
-          <text x="29" y="145" fill="white" fontSize="9" opacity="0.22" textAnchor="middle" transform="rotate(-90 29 145)">
+          <text
+            x="29"
+            y="145"
+            fill="white"
+            fontSize="9"
+            opacity="0.22"
+            textAnchor="middle"
+            transform="rotate(-90 29 145)"
+          >
             BUSINESS GROWTH
           </text>
 
-          {/* Area below curve starts exactly at the origin node */}
+          {/* Area Under Curve */}
           <motion.path
             d="M90 225 C130 220 155 228 190 207 C225 186 252 194 285 176 C320 157 350 167 385 145 C420 123 452 137 487 112 C520 89 553 108 588 88 C620 68 650 81 685 62 C720 44 750 59 785 43 C820 27 850 39 888 25 C915 15 935 24 955 13 L955 225 L90 225 Z"
             fill="url(#growth-area-gradient)"
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 1.1, delay: 0.55 }}
+            initial={{
+              opacity: 0,
+            }}
+            whileInView={{
+              opacity: 1,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 1.1,
+              delay: 0.55,
+            }}
           />
 
-          {/* Decorative particles */}
+          {/* Decorative Particles */}
           {[
-            [145, 207], [238, 181], [335, 151], [430, 125], [535, 96],
-            [632, 73], [736, 52], [840, 33], [925, 20],
+            [145, 207],
+            [238, 181],
+            [335, 151],
+            [430, 125],
+            [535, 96],
+            [632, 73],
+            [736, 52],
+            [840, 33],
+            [925, 20],
           ].map(([cx, cy], index) => (
             <motion.circle
               key={`particle-${index}`}
@@ -560,12 +773,19 @@ function GrowthIntelligenceGraph() {
               cy={cy}
               r="2"
               fill="#FACC15"
-              animate={{ opacity: [0.12, 0.72, 0.12], scale: [1, 1.8, 1] }}
-              transition={{ duration: 2.3 + index * 0.12, repeat: Infinity, delay: index * 0.12 }}
+              animate={{
+                opacity: [0.12, 0.72, 0.12],
+                scale: [1, 1.8, 1],
+              }}
+              transition={{
+                duration: 2.3 + index * 0.12,
+                repeat: Infinity,
+                delay: index * 0.12,
+              }}
             />
           ))}
 
-          {/* Curve glow */}
+          {/* Curve Glow */}
           <motion.use
             href="#premium-growth-path"
             stroke="#FACC15"
@@ -573,89 +793,139 @@ function GrowthIntelligenceGraph() {
             strokeLinecap="round"
             opacity="0.12"
             filter="url(#intelligence-glow)"
-            initial={{ pathLength: 0 }}
-            whileInView={{ pathLength: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 2.4, ease: "easeInOut" }}
+            initial={{
+              pathLength: 0,
+            }}
+            whileInView={{
+              pathLength: 1,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 2.4,
+              ease: "easeInOut",
+            }}
           />
 
-          {/* Main curve */}
+          {/* Main Curve */}
           <motion.use
             href="#premium-growth-path"
             stroke="url(#growth-line-gradient)"
             strokeWidth="3.2"
             strokeLinecap="round"
-            initial={{ pathLength: 0 }}
-            whileInView={{ pathLength: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 2.4, ease: "easeInOut" }}
+            initial={{
+              pathLength: 0,
+            }}
+            whileInView={{
+              pathLength: 1,
+            }}
+            viewport={{
+              once: true,
+            }}
+            transition={{
+              duration: 2.4,
+              ease: "easeInOut",
+            }}
           />
 
-          {/* Start node aligned exactly with M90 225 */}
-          <motion.g
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.45, delay: 0.15 }}
-          >
-            <motion.circle
+          {/* Start Node */}
+          <g>
+            <circle
               cx="90"
               cy="225"
-              r="18"
+              r="16"
               fill="#FACC15"
               opacity="0.12"
-              animate={{ r: [12, 22, 12], opacity: [0.25, 0, 0.25] }}
-              transition={{ duration: 2.2, repeat: Infinity }}
             />
-            <circle cx="90" cy="225" r="7" fill="#111111" stroke="#FACC15" strokeWidth="2.5" />
-            <circle cx="90" cy="225" r="3.25" fill="#FFF59D" />
-          </motion.g>
 
-          {/* Milestones */}
-          {growthMilestones.map((node, index) => (
-            <motion.g
-              key={node.label}
-              initial={{ opacity: 0, y: 8 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, amount: 0.15 }}
-              transition={{ duration: 0.45, delay: 0.55 + index * 0.18 }}
-            >
-              <line x1={node.x} y1={node.y + 8} x2={node.x} y2="225" stroke="#FACC15" strokeWidth="1" strokeDasharray="4 4" opacity="0.3" />
+            <circle
+              cx="90"
+              cy="225"
+              r="7"
+              fill="#111111"
+              stroke="#FACC15"
+              strokeWidth="2.5"
+            />
 
-              <motion.circle
-                cx={node.x}
-                cy={node.y}
-                r="16"
+            <circle
+              cx="90"
+              cy="225"
+              r="3.25"
+              fill="#FFF59D"
+            />
+          </g>
+
+          {/* Static Milestones — reliable on iPhone Safari */}
+          {growthMilestones.map((node) => (
+            <g key={node.label}>
+              {/* Vertical Guide Line */}
+              <line
+                x1={node.x}
+                y1={node.y + 8}
+                x2={node.x}
+                y2="225"
                 stroke="#FACC15"
                 strokeWidth="1"
-                animate={{ r: [12, 22, 12], opacity: [0.35, 0, 0.35] }}
-                transition={{ duration: 2.5, repeat: Infinity, delay: index * 0.4 }}
+                strokeDasharray="4 4"
+                opacity="0.35"
               />
 
-              <circle cx={node.x} cy={node.y} r="7" fill="#111111" stroke="#FACC15" strokeWidth="2" filter="url(#soft-node-glow)" />
-              <circle cx={node.x} cy={node.y} r="3" fill="#FFF59D" />
+              {/* Outer Node Glow */}
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r="15"
+                fill="#FACC15"
+                opacity="0.1"
+              />
 
-              <g transform={`translate(${node.x - 44}, ${node.y - 62})`}>
+              {/* Node */}
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r="7"
+                fill="#111111"
+                stroke="#FACC15"
+                strokeWidth="2"
+              />
+
+              <circle
+                cx={node.x}
+                cy={node.y}
+                r="3"
+                fill="#FFF59D"
+              />
+
+              {/* Label Card */}
+              <g
+                transform={`translate(${node.x - 45}, ${
+                  node.y - 62
+                })`}
+              >
                 <rect
-                  width="88"
-                  height="42"
+                  width="90"
+                  height="43"
                   rx="8"
                   fill="#151515"
                   stroke="#FACC15"
-                  strokeOpacity="0.38"
+                  strokeWidth="1"
+                  strokeOpacity="0.55"
                 />
+
                 <text
-                  x="44"
+                  x="45"
                   y="17"
                   textAnchor="middle"
                   fill="white"
                   fontSize="10"
-                  opacity="0.68"
+                  opacity="0.7"
                 >
                   {node.label}
                 </text>
+
                 <text
-                  x="44"
+                  x="45"
                   y="33"
                   textAnchor="middle"
                   fill="#FACC15"
@@ -665,7 +935,7 @@ function GrowthIntelligenceGraph() {
                   {node.value}
                 </text>
               </g>
-            </motion.g>
+            </g>
           ))}
 
           {/* Scanner */}
@@ -676,77 +946,136 @@ function GrowthIntelligenceGraph() {
             height="200"
             fill="url(#scan-gradient)"
             opacity="0.08"
-            initial={{ x: -150 }}
-            animate={{ x: 1100 }}
-            transition={{ duration: 4, repeat: Infinity, ease: "linear", repeatDelay: 1.5 }}
+            initial={{
+              x: -150,
+            }}
+            animate={{
+              x: 1100,
+            }}
+            transition={{
+              duration: 4,
+              repeat: Infinity,
+              ease: "linear",
+              repeatDelay: 1.5,
+            }}
           />
 
-          {/* Moving signal */}
+          {/* Moving Signal */}
           <g filter="url(#intelligence-glow)">
-            <circle r="5" fill="#FFF59D">
-              <animateMotion dur="5.5s" repeatCount="indefinite">
+            <circle
+              r="5"
+              fill="#FFF59D"
+            >
+              <animateMotion
+                dur="5.5s"
+                repeatCount="indefinite"
+              >
                 <mpath href="#premium-growth-path" />
               </animateMotion>
             </circle>
-            <circle r="14" fill="#FACC15" opacity="0.14">
-              <animateMotion dur="5.5s" repeatCount="indefinite">
+
+            <circle
+              r="14"
+              fill="#FACC15"
+              opacity="0.14"
+            >
+              <animateMotion
+                dur="5.5s"
+                repeatCount="indefinite"
+              >
                 <mpath href="#premium-growth-path" />
               </animateMotion>
             </circle>
           </g>
 
-          {/* End node */}
-          <motion.g
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 1.35 }}
-          >
-            <motion.circle
+          {/* End Node */}
+          <g>
+            <circle
               cx="955"
               cy="13"
-              r="18"
-              stroke="#FACC15"
-              strokeWidth="1"
-              animate={{ r: [12, 25, 12], opacity: [0.5, 0, 0.5] }}
-              transition={{ duration: 2, repeat: Infinity }}
+              r="17"
+              fill="#FACC15"
+              opacity="0.12"
             />
-            <circle cx="955" cy="13" r="7" fill="#FACC15" filter="url(#soft-node-glow)" />
-            <circle cx="955" cy="13" r="3" fill="#FFF9C4" />
-          </motion.g>
+
+            <circle
+              cx="955"
+              cy="13"
+              r="7"
+              fill="#FACC15"
+            />
+
+            <circle
+              cx="955"
+              cy="13"
+              r="3"
+              fill="#FFF9C4"
+            />
+          </g>
         </svg>
       </div>
 
-      {/* Icon-based growth phases */}
+      {/* Growth Phases */}
       <motion.div
-        initial={{ opacity: 0, y: 15 }}
-        whileInView={{ opacity: 1, y: 0 }}
-        viewport={{ once: true }}
-        transition={{ duration: 0.7, delay: 1.05 }}
+        initial={{
+          opacity: 0,
+          y: 15,
+        }}
+        whileInView={{
+          opacity: 1,
+          y: 0,
+        }}
+        viewport={{
+          once: true,
+        }}
+        transition={{
+          duration: 0.7,
+          delay: 0.5,
+        }}
         className="relative mt-1 grid grid-cols-5 gap-1 border-t border-yellow-400/15 px-1 pt-5 sm:gap-4 sm:px-6"
       >
         <div className="absolute left-[10%] right-[10%] top-[35px] hidden border-t border-dashed border-yellow-400/20 sm:block" />
 
         {growthPhases.map(({ label, Icon }, index) => (
-          <div key={label} className="relative z-10 flex min-w-0 flex-col items-center text-center">
+          <div
+            key={label}
+            className="relative z-10 flex min-w-0 flex-col items-center text-center"
+          >
             <motion.div
-              whileHover={{ y: -4, scale: 1.04 }}
-              transition={{ duration: 0.22 }}
+              whileHover={{
+                y: -4,
+                scale: 1.04,
+              }}
+              transition={{
+                duration: 0.22,
+              }}
               className="flex h-10 w-10 items-center justify-center rounded-xl border border-yellow-400/20 bg-[#131313] text-yellow-400 shadow-[0_0_24px_rgba(250,204,21,0.08)] sm:h-12 sm:w-12"
             >
-              <Icon className="h-4 w-4 drop-shadow-[0_0_8px_rgba(250,204,21,0.45)] sm:h-5 sm:w-5" strokeWidth={1.7} />
+              <Icon
+                className="h-4 w-4 drop-shadow-[0_0_8px_rgba(250,204,21,0.45)] sm:h-5 sm:w-5"
+                strokeWidth={1.7}
+              />
             </motion.div>
 
-            <span className="mt-2 max-w-full truncate text-[8px] font-medium text-white/45 sm:text-[10px]">
+            <span className="mt-2 max-w-full text-[8px] font-medium leading-tight text-white/45 sm:text-[10px]">
               {label}
             </span>
 
             <motion.span
               className="mt-2 h-px w-8 bg-yellow-400/60 sm:w-12"
-              initial={{ scaleX: 0 }}
-              whileInView={{ scaleX: 1 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.4, delay: 1.2 + index * 0.1 }}
+              initial={{
+                scaleX: 0,
+              }}
+              whileInView={{
+                scaleX: 1,
+              }}
+              viewport={{
+                once: true,
+              }}
+              transition={{
+                duration: 0.4,
+                delay: 0.7 + index * 0.1,
+              }}
             />
           </div>
         ))}
