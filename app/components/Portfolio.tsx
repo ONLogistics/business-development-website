@@ -51,15 +51,7 @@ const successStories: SuccessStory[] = [
     result: "3.5x Conversion Rate",
     link: "https://blvck.com/",
   },
-  {
-    image: "/images/portfolio/success-3.png",
-    category: "",
-    title: "HUDA - Huda Beauty",
-    description:
-"We partnered with Huda Kattan, founder of Huda Beauty, to deliver strategic creative and digital solutions that supported the brand's premium presence. This collaboration highlights our ability to work alongside globally recognized founders, creating impactful experiences that strengthen brand identity, engage customers, and support continued business growth.",
-    result: "Product Manufacture",
-    link: "https://hudabeauty.com/en-us",
-  },
+  
 ];
 
 const portfolioProjects: PortfolioProject[] = [
@@ -82,16 +74,7 @@ const portfolioProjects: PortfolioProject[] = [
      technologies: [""],
     link: "https://kishkin.com/collections/oils-and-serums",
   },
-  {
-    image: "/images/portfolio/project-3.png",
-    category: "",
-    title: "Huda Beauty",
-    description:
-      "We partnered with Huda Kattan, founder of Huda Beauty, to deliver strategic creative and digital solutions that supported the brand's premium presence. This collaboration highlights our ability to work alongside globally recognized founders, creating impactful experiences that strengthen brand identity, engage customers, and support continued business growth.",
-    technologies: [""],
-    link: "https://hudabeauty.com/en-us",
-  },
- 
+
 ];
 
 const successContainerVariants = {

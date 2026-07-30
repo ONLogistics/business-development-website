@@ -327,9 +327,9 @@ export default function Hero() {
               ease: [0.22, 1, 0.36, 1],
             }}
           >
-            Turn Your Vision Into
+           We turn your influence into a 
             <span className="block bg-gradient-to-r from-amber-200 via-yellow-400 to-amber-500 bg-clip-text text-transparent">
-              A Powerful Business
+              profitable, protected, and scalable product business
             </span>
           </motion.h1>
 
@@ -354,9 +354,7 @@ export default function Hero() {
               delay: 0.5,
             }}
           >
-            We help creators, startups and growing companies build strong
-            brands, launch smarter and scale through strategy, marketing and
-            technology.
+            Start Your Own Skincare, Clothing, Jewelry , Fragrance Brand With Us
           </motion.p>
 
           <motion.div
